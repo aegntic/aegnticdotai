@@ -12,9 +12,17 @@
   font-weight:400 700;
   font-display:swap;
 }
+@font-face{
+  font-family:'Don Display';
+  src:url('/fonts/don-display.woff2') format('woff2');
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+}
 :root{
   --ae-font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --ae-font-display:'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --ae-font-rail:'Don Display','Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;
   --ae-font-mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
   --ae-paper:#f7f8f6;
   --ae-ink:#0c1016;

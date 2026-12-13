@@ -37,6 +37,7 @@
       href: '/products/', kicker: 'Clear things you can use', title: 'Products with an outcome.',
       cards: [
         ['Autonomous builder', 'Don-Bot', 'Slice 01 crash-proof starter drops Dec 1. Watch and test the build in the open.', 'https://don.aegntic.ai/'],
+        ['AI visibility', 'Algomaxx', 'See when AI answers mention your business and which sources they cite.', 'https://algomaxx.ing/'],
         ['Browser research', 'Tab Harvest', 'Open tabs and transcripts, connected into a knowledge graph.', 'https://github.com/aegntic/tab-harvest'],
         ['Developer ecosystem', 'CLDCDE', 'Tools, patterns, and infrastructure for agentic development.', 'https://cldcde.cc'],
         ['Failure intelligence', 'prompt.fail', 'A public surface for prompt failures and agent edge cases.', 'https://prompt.fail']

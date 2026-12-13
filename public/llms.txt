@@ -8,6 +8,7 @@
 - Developer tooling — Claude Code ecosystem, MCP, CLIs
 
 ## Projects
+- Algomaxx — See when AI answers mention your business, cite your website or recommend a competitor. (https://aegntic.ai/projects/algomaxx/)
 - CLDCDE — Claude Code ecosystem hub — tools, patterns, and operator infrastructure for agentic development. (https://aegntic.ai/projects/cldcde/)
 - clawREFORM — Agent-city surface for coordination, reform patterns, and multi-agent operations. (https://aegntic.ai/projects/clawreform/)
 - veritas-operator — Research pipeline operator for evidence gathering, synthesis, and verification loops. (https://aegntic.ai/projects/veritas-operator/)
@@ -21,7 +22,7 @@
 - Systems — memory, policy, coordination, and verification infrastructure. (https://aegntic.ai/systems/)
 - Agents — purpose-built operators including Echo, veritas-operator, and obsidian-indexer. (https://aegntic.ai/agents/)
 - Plugins — installable operating intelligence including aegntic Skills and Tab Harvest. (https://aegntic.ai/plugins/)
-- Products — focused products including AE Audits, CLDCDE, prompt.fail, and tld.express. (https://aegntic.ai/products/)
+- Products — focused products including Algomaxx, CLDCDE, prompt.fail, and tld.express. (https://aegntic.ai/products/)
 - zkputer — Zero-knowledge compute exploration — privacy-preserving execution patterns. (https://aegntic.ai/projects/zkputer/)
 
 ## Research & blog

@@ -1,5 +1,5 @@
 import {readFileSync, readdirSync, existsSync, statSync} from 'node:fs';
-import {resolve, relative, join, dirname} from 'node:path';
+import {resolve, join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '../dist');
@@ -37,9 +37,14 @@ function inspect(value, source) {
 }
 for(const file of files){
   const html=readFileSync(join(dist,file),'utf8');
-  for(const m of html.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/g)) inspect(m[1],file);
+  // JS template expressions are not HTML destinations. Retain external script src checks.
+  const markup=html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>');
+  for(const m of markup.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/g)) inspect(m[1],file);
   if(!/http-equiv="refresh"/i.test(html)) {
-    for(const asset of ['/design-system.css','/premium-nav.css','/premium-nav.js','/shared-footer.css']) if(!html.includes(asset)) errors.add(`${file}: missing shared ${asset}`);
+    const header = file === 'don-bot/index.html'
+      ? ['class="don-header"','id="don-menu"','/don-bot/neuro-noise.js']
+      : ['/design-system.css','/premium-nav.js'];
+    for(const asset of [...header,'/premium-nav.css','/shared-footer.css','/motion.css','/site-motion.js']) if(!html.includes(asset)) errors.add(`${file}: missing shared ${asset}`);
     if((html.match(/class="ae-site-footer"/g)||[]).length!==1) errors.add(`${file}: shared footer count`);
   }
 }

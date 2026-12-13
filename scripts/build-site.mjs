@@ -498,7 +498,7 @@ function buildProjects(projects) {
     shell({
       title: 'Projects — aegntic.ai',
       description:
-        'Selected projects by Mattae Cooper (@aegntic): CLDCDE, clawREFORM, Prologue, and more.',
+        'Selected projects by Mattae Cooper (@aegntic), including Algomaxx, CLDCDE, clawREFORM and Prologue.',
       canonical: `${SITE}/projects/`,
       body: indexBody,
       active: 'projects',

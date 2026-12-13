@@ -1,6 +1,8 @@
 /* One on-site enquiry surface for every page. Native dialog owns focus and inertness. */
 (() => {
   if (document.getElementById('ae-enquiry')) return;
+  // Candidate address pending owner inbox verification before release.
+  const CANDIDATE_CONTACT_EMAIL = 'hello@aegntic.ai';
   const services = ['Agent build', 'Workflow automation', 'Internal tool', 'Something else'];
   const prompts = {
     'Agent build': 'What task should the agent handle, and where will it work?',
@@ -31,7 +33,7 @@
       <p class="ae-enquiry-status" role="status" aria-live="polite"></p>
       <button type="submit" class="ae-enquiry-submit">Send enquiry <span aria-hidden="true">↗</span></button>
       <p class="ae-enquiry-privacy">Your details are used to respond to this enquiry. <a href="/privacy/">Privacy</a></p>
-      <p class="ae-enquiry-fallback">Or email <a href="mailto:hello@aegntic.ai">hello@aegntic.ai</a></p>
+      <p class="ae-enquiry-fallback">Or email <a href="mailto:${CANDIDATE_CONTACT_EMAIL}">${CANDIDATE_CONTACT_EMAIL}</a></p>
     </form></div>`;
   document.body.append(dialog);
   const form = dialog.querySelector('form');
@@ -78,6 +80,19 @@
     const destination = opener?.closest('.ae-menu') ? document.querySelector('.ae-menu-trigger') : opener;
     destination?.focus({preventScroll:true});
   });
+  const copyBtn = document.querySelector?.('[data-copy-email]');
+  if (copyBtn && navigator.clipboard?.writeText) {
+    copyBtn.hidden = false;
+    copyBtn.addEventListener('click', async () => {
+      const statusNode = copyBtn.parentElement.querySelector('.copy-email-status');
+      try {
+        await navigator.clipboard.writeText(CANDIDATE_CONTACT_EMAIL);
+        statusNode.textContent = 'Email copied';
+      } catch {
+        statusNode.textContent = 'Select the address to copy it manually.';
+      }
+    });
+  }
   // Explicit hooks first; existing on-site contact links and action email links migrate here too.
   document.addEventListener('click', event => {
     const link = event.target.closest('a,button');
@@ -92,6 +107,20 @@
     }
   });
   document.addEventListener('ae:open-enquiry', () => open(null));
+
+  function alignContactFragment() {
+    if (location.hash !== '#contact') return;
+    const target = document.getElementById('contact');
+    if (!target || (document.activeElement !== document.body && document.activeElement !== target)) return;
+    if (Math.abs(target.getBoundingClientRect().top) > 2) {
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    target.focus({ preventScroll: true });
+  }
+  if (typeof window !== 'undefined') {
+    alignContactFragment();
+    window.addEventListener('hashchange', alignContactFragment);
+  }
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (pending || sent) return;

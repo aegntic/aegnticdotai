@@ -1,5 +1,18 @@
 [
   {
+    "slug": "algomaxx",
+    "title": "Algomaxx",
+    "subtitle": "AI search visibility",
+    "status": "Production",
+    "summary": "See when AI answers mention your business, cite your website or recommend a competitor.",
+    "body": "Start with a free domain audit to see how easily AI search engines can find and read your pages. The report shows what to fix first.\n\nIn the Command Centre, track the questions your customers ask. Compare answers across AI platforms, inspect the sources behind each citation and see how your visibility changes over time.",
+    "url": "https://algomaxx.ing/",
+    "ctaLabel": "Open Algomaxx",
+    "external": true,
+    "tags": ["AI search", "GEO", "Citations"],
+    "image": "/work-algomaxx.webp"
+  },
+  {
     "slug": "cldcde",
     "title": "CLDCDE",
     "subtitle": "Developer ecosystem",

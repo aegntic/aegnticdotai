@@ -1,0 +1,59 @@
+.mark-algomaxx { display:flex; align-items:center; gap:9px; font-size:clamp(26px,2.6vw,40px); letter-spacing:-.065em; color:#0c2b42 }
+.mark-algomaxx img { width:1.14em; height:auto }
+/* Keep the original text flow and hit targets while allowing taps through empty padding. */
+:is(.world-art,.contact-arm):has(button) ~ .world-copy { pointer-events:none }
+:is(.world-art,.contact-arm):has(button) ~ .world-copy > * { pointer-events:auto }
+.world-services > .world-copy { width:min(90%,1000px); padding:0 }
+.world-services > .world-copy p { max-width:none }
+.world-contact .contact-arm:has(button) ~ .world-copy > :is(h2,p) { width:fit-content }
+.world-services > .world-copy > .micro { color:#b8c3d2 }
+/* Frame the characters between the section marker, the header and the copy. */
+@media (min-width:821px), (min-width:601px) and (orientation:landscape) {
+  .catalog-scene:is(.world-agents,.world-systems,.world-plugins) .world-art {
+    top:var(--ae-header-height,94px);
+  }
+  :is(.world-systems,.world-plugins) .world-art {
+    left:5%; right:17%;
+  }
+  :is(.world-systems,.world-plugins) .world-art img { object-position:left center }
+  .catalog-scene.world-products .world-art { top:5%; height:95% }
+}
+@media (max-width:600px), (max-width:820px) and (orientation:portrait) {
+  :is(.world-systems,.world-plugins) .world-art {
+    left:6%!important;
+    width:126%;
+  }
+  .world-plugins .world-art { left:10%!important; width:134% }
+}
+@media (max-width:820px) {
+  .world-services > .world-copy { padding-top:52px }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto }
+}
+@keyframes ae-arrive {
+  from { opacity:0; transform:translateY(8px) }
+  to { opacity:1; transform:none }
+}
+@keyframes ae-depart {
+  to { opacity:0; transform:translateY(-4px) }
+}
+::view-transition-old(root) {
+  animation:ae-depart 190ms cubic-bezier(.4,0,.6,1) both;
+}
+::view-transition-new(root) {
+  animation:ae-arrive 285ms cubic-bezier(.2,.75,.25,1) both;
+}
+::view-transition-group(root) { animation-duration:285ms }
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.motion-paused) a[href]:active {
+    opacity:.64;
+    scale:.978;
+    transition:opacity 85ms ease-out,scale 105ms cubic-bezier(.22,.68,.2,1);
+  }
+  html:not(:has(body.ae-keyboard,body.motion-paused)) { scroll-behavior:smooth }
+}
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),::view-transition-new(*),::view-transition-old(*) { animation:none!important }
+}
