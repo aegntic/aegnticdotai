@@ -1,5 +1,6 @@
 import * as T from './three-0.186.1.min.js';
 import { rigs } from './robot-rigs.js';
+import { createRobotRenderer } from './robot-renderer.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -210,7 +211,7 @@ function mount(image,rig,name,wake) {
   button.setAttribute('aria-label',name === 'contact' ? 'Move the robotic arm' : 'Animate the '+name+' robot');
   button.style.cssText = 'position:absolute;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;border-radius:22%';
   const react = () => {
-    if (performance.now()-state.start < 960) return;
+    if (performance.now()-state.start < 100) return;
     state.start = performance.now();
     wake();
   };
@@ -264,9 +265,12 @@ function draw(renderer,state,pointer,now,delta) {
 }
 
 function lease(state,pool,wake) {
-  const renderer = pool.pop() ?? new T.WebGLRenderer({
-    alpha:true,antialias:true,powerPreference:'low-power'
-  });
+  const cached = state.software ? null : pool.pop();
+  if (cached?.getContext?.().isContextLost()) {
+    cached.dispose();
+    state.software = true;
+  }
+  const renderer = state.software ? createRobotRenderer(T,true) : cached ?? createRobotRenderer(T);
   const canvas = renderer.domElement;
   canvas.style.cssText = state.canvas.style.cssText;
   canvas.setAttribute('aria-hidden','true');
@@ -276,16 +280,13 @@ function lease(state,pool,wake) {
   const controller = new AbortController();
   state.controller = controller;
   canvas.addEventListener('webglcontextlost',()=>{
-    state.image.style.removeProperty('opacity');
-    state.lost = state.button.hidden = true;
-  },{signal:controller.signal});
-  canvas.addEventListener('webglcontextrestored',()=>{
-    state.lost = state.button.hidden = false;
+    state.software = true;
+    release(state,pool,true);
     wake();
   },{signal:controller.signal});
 }
 
-function release(state,pool) {
+function release(state,pool,discard = false) {
   state.image.style.removeProperty('opacity');
   state.button.hidden = true;
   if (!state.renderer) return;
@@ -294,10 +295,9 @@ function release(state,pool) {
   placeholder.style.cssText = state.canvas.style.cssText;
   state.canvas.replaceWith(placeholder);
   state.canvas = placeholder;
-  if (!state.lost) pool.push(state.renderer);
+  if (!discard && !state.software) pool.push(state.renderer);
   else state.renderer.dispose();
   state.renderer = null;
-  state.lost = false;
 }
 
 export function startRobots(motion) {
@@ -312,15 +312,21 @@ export function startRobots(motion) {
     const delta = Math.min(42,now-previous);
     previous = now;
     for (const state of states.values()) {
-      if (!state.visible || state.failed || state.lost) continue;
+      if (!state.visible || state.failed) continue;
       try {
         if (!state.renderer) lease(state,pool,wake);
         state.button.hidden = false;
         if (draw(state.renderer,state,pointer,now,delta)) wake();
       } catch (error) {
-        state.failed = true;
-        release(state,pool);
-        console.warn('Using static robot artwork',error);
+        const retry = !!state.renderer?.isWebGLRenderer;
+        release(state,pool,true);
+        if (retry) {
+          state.software = true;
+          wake();
+        } else {
+          state.failed = true;
+          console.warn('Using static robot artwork',error);
+        }
       }
     }
   }
@@ -328,6 +334,7 @@ export function startRobots(motion) {
     for (const entry of entries) {
       const state = states.get(entry.target);
       state.visible = entry.isIntersecting;
+      if (state.visible && state.start === -Infinity) state.start = performance.now();
       if (!state.visible) release(state,pool);
     }
     wake();

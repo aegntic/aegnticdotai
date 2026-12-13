@@ -1,4 +1,5 @@
 // These illustrations are finished posters. Keep their typography and framing intact.
+import { createRobotRenderer } from './robot-renderer.js';
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const paused = () => preference.matches || document.body.classList.contains('motion-paused');
 const hero = document.querySelector('.pre-hero__stage');
@@ -25,7 +26,7 @@ function control(label) {
 
 async function makeOptics() {
   const T = await import('./three-0.186.1.min.js');
-  const renderer = new T.WebGLRenderer({ alpha:true, antialias:true, powerPreference:'low-power' });
+  const renderer = createRobotRenderer(T);
   const camera = new T.OrthographicCamera(0,1024,0,-435,1,400);
   camera.position.z = 220;
   const scene = new T.Scene();
@@ -47,7 +48,16 @@ async function makeOptics() {
   canvas.setAttribute('aria-hidden','true');
   renderer.setSize(1536,653,false);
   hero.querySelector('.pre-hero__img-wrap').append(canvas);
-  canvas.addEventListener('webglcontextrestored',wake);
+  canvas.addEventListener('webglcontextlost',()=>{
+    renderer.dispose();
+    const fallback = createRobotRenderer(T,true);
+    fallback.setSize(1536,653);
+    fallback.domElement.style.cssText = canvas.style.cssText;
+    fallback.domElement.setAttribute('aria-hidden','true');
+    canvas.replaceWith(fallback.domElement);
+    optics = {...optics,renderer:fallback,canvas:fallback.domElement};
+    sync();
+  }, {once:true});
   optics = {canvas, renderer, scene, camera, key, lenses};
   sync();
 }
@@ -161,7 +171,7 @@ function sync() {
     portrait?.style.removeProperty('translate');
     stopPlayback();
   } else {
-    if (hero && window.WebGL2RenderingContext && !opticsRequested) {
+    if (hero && !opticsRequested) {
       opticsRequested = true;
       makeOptics().catch(error=>console.warn('Using the Don-Bot poster without optics',error));
     }

@@ -3,7 +3,7 @@
   const paused = () => motion.matches || document.body.classList.contains('motion-paused');
   const artwork = document.querySelector('.world-art img,.contact-arm img');
   function loadRobots() {
-    if (motion.matches || !window.WebGL2RenderingContext) return;
+    if (motion.matches) return;
     motion.removeEventListener('change',loadRobots);
     import('./robot-scene.js').then(module => module.startRobots(motion))
       .catch(error => console.warn('Using static robot artwork',error));

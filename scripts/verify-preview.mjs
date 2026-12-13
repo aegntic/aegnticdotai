@@ -53,5 +53,5 @@ for (const page of pages) {
 assert.equal(missing.size,0,`Missing assets:\n${[...missing].join('\n')}`);
 assert.equal(actionMail.length,0,`Action mail links: ${actionMail.join(', ')}`);
 console.log(`PASS ${pages.length} HTML pages; ${assets} local asset references; 0 missing; 0 legacy navs; 0 mixed-case brand strings; 0 email action CTAs`);
-for (const asset of ['robot-scene.js','robot-rigs.js','three-0.186.1.min.js','don-motion.js','premium-nav.js','enquiry.js','enquiry.css','assets/ae-logo-FINAL-nb.png']) assert.ok(existsSync(join(dist,asset)),asset);
+for (const asset of ['robot-scene.js','robot-rigs.js','robot-renderer.js','three-0.186.1.min.js','don-motion.js','premium-nav.js','enquiry.js','enquiry.css','assets/ae-logo-FINAL-nb.png']) assert.ok(existsSync(join(dist,asset)),asset);
 console.log('PASS dynamic shell asset dependencies');
