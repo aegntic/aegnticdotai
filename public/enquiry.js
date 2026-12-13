@@ -42,6 +42,9 @@
   const status = dialog.querySelector('.ae-enquiry-status');
   const submit = dialog.querySelector('[type="submit"]');
   const isProduction = ['aegntic.ai', 'www.aegntic.ai'].includes(location.hostname) && location.protocol === 'https:';
+  // The public Worker serves static assets. Keep API delivery opt-in for Pages.
+  const mailDraft = isProduction && document.documentElement?.dataset.enquiryDelivery !== 'api';
+  if (mailDraft) submit.textContent = 'Open email draft ↗';
   let opener;
   let pending = false;
   let sent = false;
@@ -67,7 +70,7 @@
     document.dispatchEvent(new Event('ae:close-menu'));
     dialog.showModal();
     document.body.classList.add('ae-enquiry-open');
-    if (!pending && !sent) status.textContent = isProduction ? '' : 'Local preview. No enquiry will be sent or saved.';
+    if (!pending && !sent) status.textContent = mailDraft ? 'Review and send the draft in your email app.' : isProduction ? '' : 'Local preview. No enquiry will be sent or saved.';
     service.focus({preventScroll:true});
   }
   dialog.querySelector('.ae-enquiry-close').addEventListener('click', () => dialog.close());
@@ -135,6 +138,13 @@
       return;
     }
     if (!isProduction) {status.textContent = `Preview checked. Nothing was sent or saved. Service: ${service.value}. Source: ${form.elements.source_path.value}.`;return;}
+    if (mailDraft) {
+      const values = form.elements;
+      const body = [message.value, values.system_url.value, values.name.value, values.email.value].filter(Boolean).join('\n');
+      status.textContent = 'Send the draft in your email app. If it did not open, use the address below.';
+      location.href = 'mailto:' + CANDIDATE_CONTACT_EMAIL + '?subject=' + encodeURIComponent(service.value) + '&body=' + encodeURIComponent(body);
+      return;
+    }
     pending = true;
     submit.disabled = true;
     submit.textContent = 'Sending…';

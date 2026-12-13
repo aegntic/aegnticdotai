@@ -6,7 +6,7 @@ import vm from 'node:vm';
 // Runs the complete browser script for request/state tests. This minimal DOM boundary
 // supplies form fields, not layout/focus behavior (those require the browser checks).
 const source = readFileSync(new URL('../public/enquiry.js', import.meta.url), 'utf8');
-function surface(hostname = 'aegntic.ai') {
+function surface(hostname = 'aegntic.ai', delivery = 'api') {
   const fields = Object.fromEntries(Object.entries({name:'Local test', email:'test@example.com', service:'Agent build', message:'A sufficiently detailed project brief.', system_url:'', company:'', source_path:'/agents/', offer_key:'agent-build'}).map(([name, value]) => [name, {
     value, required:['name','email','message'].includes(name), disabled:false, readOnly:false,
     checkValidity:() => true, removeAttribute(){}, setAttribute(){}, focus(){}, addEventListener(){}
@@ -16,13 +16,13 @@ function surface(hostname = 'aegntic.ai') {
   const handlers = {};
   const form = {elements:fields, querySelectorAll:() => [], addEventListener:(type, callback) => {handlers[type] = callback;}};
   const dialog = {setAttribute(){}, addEventListener(){}, querySelector:selector => ({form, '.ae-enquiry-status':status, '[type="submit"]':submit, '.ae-enquiry-close':{addEventListener(){}}})[selector]};
-  const document = {getElementById:() => null, createElement:() => dialog, body:{append(){}}, addEventListener(){}};
+  const document = {documentElement:{dataset:{enquiryDelivery:delivery}}, getElementById:() => null, createElement:() => dialog, body:{append(){}}, addEventListener(){}};
   const requests = [];
   const replies = [];
   const context = {document, location:{hostname, protocol:'https:', pathname:'/agents/'}, crypto, AbortSignal, Event,
     fetch:async (_url, options) => {requests.push(JSON.parse(options.body));return replies.shift()();}};
   vm.runInNewContext(source, context);
-  return {fields, requests, replies, status, submit:() => handlers.submit({preventDefault(){}})};
+  return {fields, requests, replies, status, location:context.location, submit:() => handlers.submit({preventDefault(){}})};
 }
 
 test('a failed request keeps the same per-submission key on unchanged retry', async () => {
@@ -62,4 +62,16 @@ test('preview hosts never create or send a submission', async () => {
   await form.submit();
   assert.equal(form.requests.length, 0);
   assert.match(form.status.textContent, /Nothing was sent or saved/);
+});
+
+test('static production opens a draft without posting or claiming delivery', async () => {
+  const form = surface('aegntic.ai', '');
+  await form.submit();
+  const draft = new URL(form.location.href);
+  assert.equal(draft.pathname, 'hello@aegntic.ai');
+  assert.equal(draft.protocol, 'mailto:');
+  assert.equal(draft.searchParams.get('subject'), 'Agent build');
+  assert.ok(draft.searchParams.get('body').includes(form.fields.message.value));
+  assert.equal(form.requests.length, 0);
+  assert.match(form.status.textContent, /email app/);
 });
