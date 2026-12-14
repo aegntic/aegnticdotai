@@ -469,6 +469,12 @@ function buildResearch(posts) {
   );
 }
 
+// Keep the full-bleed project page identical with and without Pandoc.
+function buildCognitiveProject() {
+  const template = readFileSync(join(ROOT, 'content/cognitive-os-project.html'), 'utf8');
+  write(join(OUT, 'projects/cognitive-os/index.html'), withSharedFooter(template));
+}
+
 function buildProjects(projects) {
   const cards = projects
     .map(
@@ -506,6 +512,10 @@ function buildProjects(projects) {
   );
 
   for (const p of projects) {
+    if (p.slug === 'cognitive-os') {
+      buildCognitiveProject();
+      continue;
+    }
     const ctaHref = p.url || '/';
     const ctaLabel = p.ctaLabel || (p.external ? 'Open project' : 'View');
     const body = `<main class="page">
@@ -731,6 +741,7 @@ function main() {
     // Cloudflare build images often lack pandoc. If pages were committed,
     // keep them and let vite copy public/ → dist/.
     if (existsSync(join(OUT, 'blog/index.html'))) {
+      buildCognitiveProject();
       console.warn('pandoc missing — reusing committed public/{blog,projects,research,...}');
       process.exit(0);
     }

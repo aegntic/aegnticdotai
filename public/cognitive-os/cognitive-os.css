@@ -1,0 +1,94 @@
+.cog-body {
+  width: min(76.6667%, 1260px);
+  margin: 0 auto;
+  color: var(--ae-ink);
+}
+.cog-section { border-top: 1px solid var(--ae-line); padding-block: clamp(70px, 8vw, 144px); scroll-margin-top: 20px }
+.cog-section h2, .cog-section h3, .cog-modules summary {
+  margin: 0;
+  font: 500 clamp(32px, 4.6vw, 76px)/1.02 var(--ae-font-display);
+  letter-spacing: -.058em;
+  text-wrap: balance;
+}
+.cog-section h2 { margin: 30px 0 64px; max-width: 16em }
+.cog-section h3, .cog-modules summary { font-size: clamp(24px, 2.35vw, 38px); letter-spacing: -.049em }
+.cog-section p, .cog-section td { color: var(--machine-text); font: 400 clamp(16px, 1.24vw, 20px)/1.6 var(--ae-font-body); letter-spacing: -.012em }
+.cog-section p { margin: 0 0 1em; max-width: 54ch }
+.cog-intro { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8% }
+.cog-intro { margin-block: 42px 74px }
+.cog-intro h2 { margin: 0 }
+.cog-link { border-bottom: 1px solid var(--ae-line); font-size: 13px; display: inline-flex; align-items: center; min-height: 44px; gap: 10px }
+.cog-link:hover { border-color: currentColor }
+.cog-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--ae-line);
+}
+.cog-stats dt { color: var(--machine-text); font-size: 13px; letter-spacing: -.01em }
+.cog-stats dd { margin: 16px 0 0; font: 500 clamp(46px, 5vw, 84px)/1 var(--ae-font-display); letter-spacing: -.07em }
+.cog-modules { border-bottom: 1px solid var(--ae-line) }
+.cog-modules details { border-top: 1px solid var(--ae-line) }
+.cog-modules summary {
+  display: grid;
+  grid-template-columns: 12% 1fr auto;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+  padding: 30px 0;
+}
+.cog-modules summary::-webkit-details-marker { display: none }
+.cog-modules summary span { font: 400 14px/1 var(--ae-font-rail); letter-spacing: .05em; color:var(--ae-signal) }
+.cog-modules summary::after { content: "+"; font: 400 25px/1 var(--ae-font-body) }
+.cog-modules details[open] summary::after { content: "−" }
+.cog-modules summary:hover { color: var(--ae-signal) }
+.cog-modules p { margin-left: 12%; max-width: min(59ch, 80%) }
+.cog-modules details[open] { padding-bottom: 20px }
+.cog-split h3 { margin: 44px 0 14px }
+.cog-split {
+  position: relative;
+  isolation: isolate;
+  background: var(--ae-paper,#f7f8f6);
+  overflow: clip;
+  min-height: 52vw;
+  border-top: 1px solid var(--ae-line);
+}
+.cog-split .machine-art { width: 91%; right: auto; left: -3% }
+.cog-split .machine-art img { transform-origin: left bottom }
+.cog-split .cog-section { margin-left: 56%; width: 34%; border: 0 }
+.cog-split h2 { margin-bottom: 42px }
+.cog-split p:last-child { margin-bottom: 0 }
+.cog-section table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: left }
+.cog-section tr { border-block: 1px solid var(--ae-line) }
+.cog-section :is(td, th) { vertical-align: top; padding: 20px 4% 20px 0 }
+.cog-section :is(td, th):last-child { padding-right: 0 }
+.cog-section th { font: 500 18px/1.45 var(--ae-font-display); letter-spacing: -.025em }
+.cog-section th:first-child { width: 22% }
+.cog-section thead th { font-size: clamp(18px, 1.85vw, 32px) }
+.cog-section tbody td:last-child { color:var(--ae-ink) }
+.cog-actions { display:flex; align-items:center; gap: 12px 26px; flex-wrap:wrap }
+#cta h2 { max-width: 12.5em; margin-bottom: 42px }
+@media (max-width: 820px) {
+  .cog-body { width: calc(100% - 56px) }
+  .cog-section { padding-block: 64px }
+  .cog-section h2 { margin: 20px 0 32px; font-size: clamp(36px, 9.5vw, 54px) }
+  .cog-modules summary { grid-template-columns: 44px 1fr auto; padding-block: 22px }
+  .cog-modules p { max-width: none; margin-left: 0 }
+  .cog-intro { display: block }
+  .cog-intro { margin: 0 0 42px }
+  .cog-stats { grid-template-columns: 1fr 1fr; gap: 28px 18px }
+  .cog-section :is(td,th) { font-size: 15px; line-height: 1.45; padding: 12px 9px 12px 0 }
+  .cog-section th:first-child { width: 25% }
+  .cog-section thead th { font-size: 16px }
+  .cog-actions .solid-link { gap: 22px; padding-inline: 18px; min-height: 48px }
+  .cog-split .cog-section { width: auto; margin: 0 28px; padding-bottom: 108vw }
+  .cog-split .machine-art { width: 152%; left: 0 }
+}
+@media (max-width: 540px) {
+  .cog-section th:first-child { width: 50% }
+  .cog-section thead th:first-child { display: none }
+  .cog-section tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; border-bottom: none }
+  .cog-section tbody th { grid-column: 1/-1; padding-bottom: 0 }
+  .cog-section td { padding: 5px 0 18px; font-size: 14px }
+}

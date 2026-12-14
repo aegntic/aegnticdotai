@@ -1,0 +1,201 @@
+/* Full-bleed stills. .machine-art stays outside the interactive robot rigs. */
+:root {
+  scrollbar-gutter: auto;
+  --ae-ink: #111719;
+  --ae-line: #d9dcda;
+  --ae-muted: #687178;
+  --machine-text: #59636a;
+  --machine-margin: 11.6667%;
+}
+.ae-global-nav .ae-menu-trigger { background: #0c1016; box-shadow: none }
+.machine-hero {
+  --stage: max(680px, 100svh, 52vw);
+  position: relative;
+  display: block;
+  min-height: var(--stage);
+  isolation: isolate;
+  background: var(--ae-paper, #f7f8f6);
+  overflow: clip;
+  color: var(--ae-ink);
+}
+.machine-hero .world-label {
+  top: 120px;
+  left: 26px;
+  gap: 9px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--machine-text);
+}
+.machine-hero .world-label span:nth-child(2) { font: 400 11px/1 var(--ae-font-body) }
+.machine-hero .world-label span:last-child { margin-top: 2px; letter-spacing: .145em }
+.machine-hero .world-ghost {
+  top: calc(.087 * var(--stage));
+  right: auto;
+  left: 7.22%;
+  color: #e4e7e4;
+  font: 500 min(17.43vw, 28svh)/1 var(--ae-font-display);
+  letter-spacing: -.058em;
+}
+.machine-art {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  right: -9.17%;
+  width: 80%;
+  mix-blend-mode: darken;
+  pointer-events: none;
+}
+.machine-art img { display: block; width: 100%; height: auto; transform-origin: right bottom }
+.machine-hero .world-copy {
+  width: 44%;
+  margin: 0 0 0 var(--machine-margin);
+  padding: calc(.375 * var(--stage)) 0 72px;
+  text-align: left;
+}
+.machine-hero .world-copy h1 {
+  margin: 0 0 0 -.06em;
+  color: var(--ae-ink);
+  font: 500 clamp(56px, 6.875vw, 140px)/.95 var(--ae-font-display);
+  letter-spacing: -.058em;
+  text-wrap: initial;
+}
+.machine-hero .world-copy > p:not(.ae-lead) {
+  margin: clamp(21px, 1.81vw, 40px) 0 0;
+  max-width: 20.85em;
+  color: var(--machine-text);
+  font: 400 clamp(16px, 1.32vw, 24px)/1.58 var(--ae-font-body);
+  letter-spacing: -.0116em;
+}
+.machine-hero .world-copy .ae-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px clamp(16px, 1.875vw, 34px);
+  margin: clamp(28px, 3.14vw, 60px) 0 0;
+}
+.machine-hero .solid-link, .machine-hero .ae-ghost-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 400 13px/1.2 var(--ae-font-body);
+  letter-spacing: -.009em;
+}
+.machine-hero .solid-link {
+  justify-content: space-between;
+  min-width: clamp(196px, 15.84vw, 245px);
+  min-height: 55px;
+  padding: 0 22px;
+  gap: 26px;
+  border-radius: 99px;
+  background: var(--ae-ink);
+}
+.machine-hero .solid-link span { font-size: 17px; transition: translate .23s ease }
+.machine-hero .solid-link:hover { background: #303739 }
+.machine-hero .solid-link:hover span { translate: 4px }
+.machine-hero .world-copy .ae-ghost-link {
+  position: relative;
+  padding: 0;
+  color: var(--ae-ink);
+  border: 0;
+  text-decoration: none;
+}
+.machine-hero .ae-ghost-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  height: 1px;
+  background: var(--ae-line);
+}
+.machine-hero .ae-ghost-link:hover::after { background: currentColor }
+.machine-index .world-ghost { left: 46.32%; top: calc(.1 * var(--stage)); font-size: min(17.71vw, 28.3svh) }
+.machine-index .machine-art { right: auto; left: -7.99%; width: 77.87% }
+.machine-index .machine-art img { transform-origin: left bottom }
+.machine-index .world-copy {
+  width: 38%;
+  margin-left: 59.24%;
+  padding-top: calc(.396 * var(--stage));
+}
+.machine-index .world-copy h1 { font-size: 5.2083vw; line-height: 1.0133; margin-left: -.08em }
+.machine-index .world-copy > p:not(.ae-lead) { max-width: 20.68em }
+.machine-index .solid-link { min-width: clamp(195px, 14.93vw, 244px) }
+/* The discovery proxy appends the linked study after the heading on the public hub. */
+.machine-index .world-copy:has(> .ae-lead) { display: flex; flex-direction: column; align-items: flex-start }
+.machine-index .world-copy > .ae-lead { order: 1; margin: 32px 0 0; max-width: 42ch; font: 400 14px/1.6 var(--ae-font-body); color: var(--machine-text) }
+.machine-index .world-copy > .ae-lead a { text-decoration: underline; text-underline-offset: .24em }
+.machine-project .machine-art { left: 14.4%; right: auto; top: 13.65%; width: 122%; bottom: auto }
+.machine-project .world-copy { padding-top: calc(.304 * var(--stage)) }
+.machine-project .world-copy h1 { font-size: 6.46vw; margin-top: 4.65%; line-height: 1.02 }
+.machine-project .world-copy > p:not(.ae-lead) { margin-top: 33px; max-width: 21em; font-size: clamp(16px,1.39vw,24px) }
+.machine-project .world-copy .ae-actions { margin-top: clamp(54px,7vw,112px) }
+.machine-project .solid-link { min-width: 222px }
+.machine-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 600 11px/1.4 var(--ae-font-body);
+  color: var(--ae-signal);
+  letter-spacing: .115em;
+  text-transform: uppercase;
+}
+.machine-label::before { content: ""; width: 21px; height: 1px; background: currentColor }
+@media (min-width: 821px) and (max-aspect-ratio: 6/5) {
+  .machine-hero { --stage: max(695px, 82vw) }
+  .machine-hero .world-copy { padding-bottom: 64px }
+  .machine-index .world-copy { margin-left: 57%; width: 41% }
+  .machine-index .machine-art { left: -11% }
+  .machine-project .machine-art { width: 141%; left: 6% }
+}
+@media (min-width: 821px) and (max-width: 1100px) {
+  .machine-hero .world-copy .ae-actions { gap: 6px 16px }
+  .machine-hero .solid-link { min-width: 0; padding-inline: 17px; gap: 20px }
+  .machine-hero .solid-link, .machine-hero .ae-ghost-link { font-size: 12px }
+}
+@media (max-width: 820px) {
+  .ae-global-nav { padding: 12px 23px 12px 13px }
+  .ae-menu-trigger .ae-menu-trigger__disc { width: 40px; height: 40px }
+  .machine-hero {
+    --stage: max(100svh, 420px + 97vw);
+    --machine-margin: clamp(47px, 14.615vw, 93px);
+  }
+  .machine-hero .world-label { left: 13px; top: 85px; font-size: 9px; gap: 8px }
+  .machine-hero .world-label span:first-child { font-size: 14px }
+  .machine-hero .world-label span:last-child { letter-spacing: .177em }
+  .machine-hero .world-ghost { left: calc(var(--machine-margin) - 6px); top: 85px; font-size: clamp(65px, 20.51vw, 106px) }
+  .machine-index .world-ghost { left: calc(var(--machine-margin) - 9px); top: 79px; font-size: clamp(78px, 25.385vw, 128px) }
+  .machine-hero .world-copy {
+    width: auto;
+    margin: 0 5vw 0 var(--machine-margin);
+    padding: clamp(164px, 45vw, 210px) 0 106vw;
+  }
+  .machine-hero .world-copy h1 { font-size: clamp(40px, 12.31vw, 74px); line-height: .98 }
+  .machine-index .world-copy h1 { font-size: min(11.026vw, 72px); line-height: 1 }
+  .machine-hero .world-copy > p:not(.ae-lead) { margin-top: 20px; font-size: clamp(15px, 3.8vw, 19px); line-height: 1.535; max-width: 18.4em }
+  .machine-index .world-copy > p:not(.ae-lead) { max-width: 19.4em; margin-top: 24px }
+  .machine-hero .world-copy .ae-actions { margin-top: 37px }
+  .machine-hero .solid-link { gap: 14px; min-width: 196px; min-height: 46px; padding-inline: 21px }
+  .machine-index .solid-link { min-width: 201px }
+  .machine-index .world-copy { padding-top: clamp(168px,45.65vw,212px) }
+  .machine-index .world-copy .ae-actions { margin-top: 40px }
+  .machine-hero .world-copy .ae-ghost-link { display: none }
+  .machine-hero .machine-art { inset: auto -19.32% -5.68vw auto; width: 159.5% }
+  .machine-index .machine-art { inset: auto auto -0.45vw -52.05%; width: 177.23% }
+  .machine-project .world-copy { padding-top: 140px }
+  .machine-project .world-copy h1 { margin-top: 24px }
+  .machine-project .world-copy .ae-ghost-link { display: inline-flex }
+  .machine-project .machine-art { width: 205%; right: -43%; bottom: -30vw }
+}
+.machine-art canvas, .ae-phase canvas {
+  position: absolute;
+  inset: -6.25%;
+  display: block;
+  width: 112.5%;
+  height: 112.5%;
+  max-width: none;
+  pointer-events: none;
+}
+:is(.machine-art,.ae-phase) canvas[hidden] { display: none }
+.ae-phase img { display: block; width: 100%; height: auto }
+@media (prefers-reduced-motion: reduce) {
+  :is(.machine-art,.ae-phase) canvas { display: none }
+  :is(.machine-art,.ae-phase) img { opacity: 1 !important }
+}
