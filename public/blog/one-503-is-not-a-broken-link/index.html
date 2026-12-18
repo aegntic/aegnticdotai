@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One 503 is not a broken link — aegntic.ai</title>
+  <meta name="description" content="Cognitive OS lowered its link-check concurrency without turning off the CI gate.">
+  <link rel="canonical" href="https://aegntic.ai/blog/one-503-is-not-a-broken-link/">
+  <meta name="theme-color" content="#e9eef1">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aegntic.ai/blog/one-503-is-not-a-broken-link/">
+  <meta property="og:title" content="One 503 is not a broken link — aegntic.ai">
+  <meta property="og:description" content="Cognitive OS lowered its link-check concurrency without turning off the CI gate.">
+  <meta property="og:image" content="https://aegntic.ai/og-aegntic-skeleton.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One 503 is not a broken link — aegntic.ai">
+  <meta name="twitter:description" content="Cognitive OS lowered its link-check concurrency without turning off the CI gate.">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/design-system.css">
+  <link rel="stylesheet" href="/premium-nav.css?v=654771bce0e2">
+  <script src="/premium-nav.js?v=2d774dbeedae" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"One 503 is not a broken link","description":"Cognitive OS lowered its link-check concurrency without turning off the CI gate.","datePublished":"2026-12-18","author":{"@type":"Person","name":"Mattae Cooper","url":"https://aegntic.ai"},"mainEntityOfPage":"https://aegntic.ai/blog/one-503-is-not-a-broken-link/"}</script>
+<link rel="stylesheet" href="/shared-footer.css?v=e06640e4a006">
+</head>
+<body>
+  <noscript><nav aria-label="Basic navigation"><a href="/">Home</a> · <a href="/products/">Products</a> · <a href="/#contact">Contact</a></nav></noscript>
+  <main class="page">
+  <a class="back" href="/blog/">← Blog</a>
+  <article class="prose">
+    <div class="eyebrow">Dec 18, 2026</div>
+
+    <h1>One 503 is not a broken link</h1>
+    <p><em>Cognitive OS lowered its link-check concurrency without turning off the CI gate.</em></p>
+    <div class="card-tags" style="margin:0 0 1.75rem"><span class="tag">engineering</span></div>
+    <p>The Cognitive OS link-check workflow logged an intermittent GitHub <code>503</code> on its first run, according to the workflow comment. A <code>503</code> tells you the server could not answer that request. It does not tell you the page is gone.</p>
+<p><a href="https://github.com/aegntic/cognitive-os/commit/9c1a63b62b1715acf3e1decfdece0dd201199d49">The change</a> cut the maximum concurrency from 16 to 4 and explicitly allows up to five retries for transient failures, starting with a three-second wait. It kept the same Markdown paths and left <code>fail: true</code> in place. The check still has to pass.</p>
+<p>If this happens in your CI, capture the failing URLs and status codes before changing the job. Try the same inputs with fewer simultaneous requests. If a URL keeps failing, check that URL directly instead of treating another retry as a fix.</p>
+<p><strong>Verified:</strong> the workflow diff. <strong>Not measured:</strong> failure rates before and after. The change makes the check less aggressive; the diff alone does not prove it made the job more reliable.</p>
+
+  </article>
+  <div class="cta-row">
+    <a class="btn-ghost btn" href="/blog/">All posts</a>
+    <a  class="btn" href="/#contact" data-enquiry="Something else">Work with me</a>
+  </div>
+</main>
+  
+  <script src="/aegntic-join-popup.js" defer></script>
+<footer class="ae-site-footer" aria-label="aegntic footer">
+  <div class="ae-site-footer__signature">
+    <a class="ae-site-footer__mark" href="/" aria-label="aegntic home">
+      <img class="ae-site-footer__flat" src="/ae-logo.webp" width="400" height="400" alt="" loading="lazy">
+      <img class="ae-site-footer__chrome" src="/assets/ae-logo-FINAL-nb.png" width="1254" height="1254" alt="" loading="lazy">
+    </a>
+    <div class="ae-site-footer__voice"><p>Unlimited Insight.<br>Zero Knowledge.</p><p class="ae-site-footer__triad">iii / unltd; insight : : innovation : : integrity : : iv / zero knowledge</p><a href="/#contact" data-enquiry="Something else">Work with me <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="ae-footer-navigation"><nav class="ae-site-footer__links" aria-label="Footer navigation"><a class="ae-menu__link" data-footer-key="home" href="/">/home</a><a class="ae-menu__link" data-footer-key="systems" href="/systems/">/systems</a><a class="ae-menu__link" data-footer-key="agents" href="/agents/">/agents</a><a class="ae-menu__link" data-footer-key="plugins" href="/plugins/">/plugins</a><a class="ae-menu__link" data-footer-key="products" href="/products/">/products</a><a class="ae-menu__link" data-footer-key="contact" href="/#contact">/contact</a></nav></div>
+  <nav class="ae-site-footer__secondary" aria-label="More from aegntic"><a href="/research/">Research</a><a href="/blog/">Writing</a><a href="/projects/">Projects</a><a href="/privacy/">Privacy</a></nav>
+  <div class="ae-site-footer__colophon"><span>aegntic.ai</span><span>© 2026 Mattae Cooper</span><a href="https://github.com/aegntic">GitHub <span aria-hidden="true">↗</span></a></div>
+</footer>
+</body>
+</html>
