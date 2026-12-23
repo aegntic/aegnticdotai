@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A mention and a link aren't the same receipt — aegntic.ai</title>
+  <meta name="description" content="Fourteen vendor entries had both visibility signals, but never in the same answer.">
+  <link rel="canonical" href="https://aegntic.ai/blog/a-mention-and-a-link/">
+  <meta name="theme-color" content="#e9eef1">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aegntic.ai/blog/a-mention-and-a-link/">
+  <meta property="og:title" content="A mention and a link aren't the same receipt — aegntic.ai">
+  <meta property="og:description" content="Fourteen vendor entries had both visibility signals, but never in the same answer.">
+  <meta property="og:image" content="https://aegntic.ai/og-aegntic-skeleton.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A mention and a link aren't the same receipt — aegntic.ai">
+  <meta name="twitter:description" content="Fourteen vendor entries had both visibility signals, but never in the same answer.">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/design-system.css">
+  <link rel="stylesheet" href="/premium-nav.css?v=654771bce0e2">
+  <script src="/premium-nav.js?v=2d774dbeedae" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A mention and a link aren't the same receipt","description":"Fourteen vendor entries had both visibility signals, but never in the same answer.","datePublished":"2026-12-23","author":{"@type":"Person","name":"Mattae Cooper","url":"https://aegntic.ai"},"mainEntityOfPage":"https://aegntic.ai/blog/a-mention-and-a-link/"}</script>
+<link rel="stylesheet" href="/shared-footer.css?v=e06640e4a006">
+</head>
+<body>
+  <noscript><nav aria-label="Basic navigation"><a href="/">Home</a> · <a href="/products/">Products</a> · <a href="/#contact">Contact</a></nav></noscript>
+  <main class="page">
+  <a class="back" href="/blog/">← Blog</a>
+  <article class="prose">
+    <div class="eyebrow">Dec 23, 2026</div>
+
+    <h1>A mention and a link aren't the same receipt</h1>
+    <p><em>Fourteen vendor entries had both visibility signals, but never in the same answer.</em></p>
+    <div class="card-tags" style="margin:0 0 1.75rem"><span class="tag">engineering</span></div>
+    <p>If an AI answer names your company on Monday and links to your site on Tuesday, a weekly report can tick both boxes. A reader still hasn’t seen your name and link together.</p>
+<p>We replayed the <a href="https://aegntic.ai/index/saas/report-2026-12/answer-matches.csv">public answer-match CSV</a> from our December SaaS study, without making another model call. Across 12,000 rows and 500 vendor-category pairs, we collected the exact answer URLs where each vendor was marked as mentioned and where it was marked as cited. Then we checked whether those lists shared an answer URL.</p>
+<p>150 pairs had both signals somewhere in the sweep. Only 136 had both in the same answer. The other 14 would pass an aggregate “mentioned and cited” check even though no answer showed both.</p>
+<p><a href="https://aegntic.ai/index/saas/receipts/sweeps/gemini/crm/6-1.json">Insightly is one example</a>. The CSV marks this answer as a mention without a citation. A <a href="https://aegntic.ai/index/saas/receipts/sweeps/gemini/crm/3-1.json">different answer</a> has a citation without a mention. Compare <a href="https://aegntic.ai/index/saas/receipts/sweeps/gemini/crm/1-1.json">Attio</a>, where both are marked in the same answer.</p>
+<p>If you’re building a visibility dashboard, keep the answer ID on each event. Show three separate counts: mentions, citations, and answers with both. Let someone open the exact answer. Even both together doesn’t prove the citation supports a claim, that anyone clicked it, or that the model recommended the vendor.</p>
+<p><a href="https://aegntic.ai/index/saas/report-2026-12#same-answer">Read the study and method</a>.</p>
+
+  </article>
+  <div class="cta-row">
+    <a class="btn-ghost btn" href="/blog/">All posts</a>
+    <a  class="btn" href="/#contact" data-enquiry="Something else">Work with me</a>
+  </div>
+</main>
+  
+  <script src="/aegntic-join-popup.js" defer></script>
+<footer class="ae-site-footer" aria-label="aegntic footer">
+  <div class="ae-site-footer__signature">
+    <a class="ae-site-footer__mark" href="/" aria-label="aegntic home">
+      <img class="ae-site-footer__flat" src="/ae-logo.webp" width="400" height="400" alt="" loading="lazy">
+      <img class="ae-site-footer__chrome" src="/assets/ae-logo-FINAL-nb.png" width="1254" height="1254" alt="" loading="lazy">
+    </a>
+    <div class="ae-site-footer__voice"><p>Unlimited Insight.<br>Zero Knowledge.</p><p class="ae-site-footer__triad">iii / unltd; insight : : innovation : : integrity : : iv / zero knowledge</p><a href="/#contact" data-enquiry="Something else">Work with me <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="ae-footer-navigation"><nav class="ae-site-footer__links" aria-label="Footer navigation"><a class="ae-menu__link" data-footer-key="home" href="/">/home</a><a class="ae-menu__link" data-footer-key="systems" href="/systems/">/systems</a><a class="ae-menu__link" data-footer-key="agents" href="/agents/">/agents</a><a class="ae-menu__link" data-footer-key="plugins" href="/plugins/">/plugins</a><a class="ae-menu__link" data-footer-key="products" href="/products/">/products</a><a class="ae-menu__link" data-footer-key="contact" href="/#contact">/contact</a></nav></div>
+  <nav class="ae-site-footer__secondary" aria-label="More from aegntic"><a href="/research/">Research</a><a href="/blog/">Writing</a><a href="/projects/">Projects</a><a href="/privacy/">Privacy</a></nav>
+  <div class="ae-site-footer__colophon"><span>aegntic.ai</span><span>© 2026 Mattae Cooper</span><a href="https://github.com/aegntic">GitHub <span aria-hidden="true">↗</span></a></div>
+</footer>
+</body>
+</html>
