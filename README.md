@@ -61,7 +61,7 @@ npm install
 npm run dev
 ```
 
-Build the same output Cloudflare serves:
+Build a local deployment candidate:
 
 ```bash
 npm run build
@@ -71,15 +71,35 @@ The deploy directory is `dist`.
 
 ## Deployment
 
-The canonical source is the `aegntic/aegnticdotai` GitHub repository. Cloudflare
-Pages builds the production site from the repository using `npm run build` and
-publishes `dist` to [aegntic.ai](https://aegntic.ai).
+The canonical source repository is `aegntic/aegnticdotai`. There are two
+separate Cloudflare deployment targets:
+
+- **Apex site:** the `aegntic-ai-site` Worker serves `aegntic.ai` and
+  `www.aegntic.ai`. It has its own deployment history and static asset bundle.
+- **Pages:** the GitHub-connected `aegntic-ai` project builds `main` with
+  `npm run build` and publishes `dist` to `aegntic-ai.pages.dev`. Its custom
+  domain is `don.aegntic.ai`. `npm run deploy` also targets this Pages project,
+  not the apex Worker.
+
+A successful Pages build or a merged commit is not proof that an apex release
+is live. Before publishing to the apex, identify the active Worker deployment,
+reconcile its source and complete asset bundle with the intended revision, and
+compare the new build against that baseline. If the active bundle cannot be
+reproduced or accounted for, stop before replacing it. Do not change domains,
+routes, or move the Pages project to make the release appear successful.
+
+For blog changes, install Pandoc and check `pandoc --version` before building.
+Without Pandoc, the generator can exit successfully after reusing committed
+HTML, without regenerating the blog or sitemap. Verify the rendered article,
+blog index, canonical URL, sitemap entry and publication date in `dist`, then
+check the same public URLs on the apex after deployment. Keep unrelated
+changes to the active site out of the release.
 
 ## Verification baseline
 
 Before publishing:
 
-- Run `npm run build` and `git diff --check`.
+- Run `npm run build`, `node --test tests/*.test.mjs`, and `git diff --check`.
 - Check desktop and phone widths for overflow.
 - Open every primary route and representative project, research, blog, skills,
   audit, Cognitive OS, and privacy pages.
