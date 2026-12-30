@@ -50,14 +50,17 @@ Run commands from the directory that contains the relevant `package.json`.
 
 ## Testing
 
-- No test runner is configured in any `package.json`.
-- There are no `test` scripts or `vitest/jest` configs.
-- If tests are required in the future, add them only when requested.
+- Root tests use Node's built-in test runner (`node:test`) in `tests/*.test.mjs`.
+- CI (`.github/workflows/ci.yml`) uses Node 26, `npm ci`, and `node --test tests/`.
+- Run the complete suite from the repository root: `node --test tests/*.test.mjs`.
+  This explicit file glob also works on Node 24. There is no `npm test` script.
+- Run the existing tests before and after changes; add scoped regression coverage
+  when needed using the existing runner rather than introducing a new framework.
 
 ### Running a Single Test
 
-- Not available (no test framework configured).
-- If a test framework is added later, update this file with the exact command.
+- From the repository root: `node --test tests/blog-dates.test.mjs`.
+- Substitute the relevant test file under `tests/` for other suites.
 
 ## Environment Notes
 
