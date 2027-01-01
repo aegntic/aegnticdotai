@@ -336,3 +336,12 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true}); else mount();
 })();
+
+// Shared identity motion, intentionally independent of the header mark.
+(() => {
+  if (document.querySelector('script[src="/afterimage.js"]')) return;
+  const script = document.createElement('script');
+  script.src = '/afterimage.js';
+  script.defer = true;
+  document.head.append(script);
+})();

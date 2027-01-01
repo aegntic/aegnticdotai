@@ -24,3 +24,8 @@ footer.ae-site-footer{display:block;position:relative;box-sizing:border-box;widt
 .ae-site-footer .ae-menu__link:hover,.ae-site-footer .ae-menu__link:focus-visible{text-decoration:none}
 .ae-keyboard .ae-footer-navigation *{transition-duration:.01ms!important}
 @media(prefers-reduced-motion:reduce){.ae-footer-navigation *{transition:none!important}}
+
+/* AEGNTIC Afterimage stills for no-JS and the moment before the motion component mounts. */
+.ae-site-footer__mark .ae-site-footer__flat{display:none!important}
+.ae-site-footer__mark .ae-site-footer__chrome{content:url('/assets/afterimage/poster.webp');opacity:1!important;transform:none!important;background:transparent;border:0;box-shadow:none;filter:none}
+.don-dark-theme .ae-site-footer__mark .ae-site-footer__chrome{content:url('/assets/afterimage/dark-poster.webp');mix-blend-mode:screen}

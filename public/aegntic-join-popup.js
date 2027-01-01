@@ -25,7 +25,7 @@
     ".aj3-card{width:min(348px,calc(100vw - 36px));background:linear-gradient(168deg,#fffdfa,#f6f1ee);border:1px solid rgba(255,150,92,.5);border-radius:22px;padding:26px 24px 22px;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2b252a;box-shadow:0 26px 80px rgba(40,20,10,.3),0 0 0 1px rgba(255,255,255,.65) inset,0 0 46px rgba(255,150,92,.16);transform:translateY(14px) scale(.95);opacity:0;transition:transform .32s cubic-bezier(.2,.9,.3,1.15),opacity .28s ease;transform-origin:center center;will-change:transform}",
     ".aj3-scrim.aj3-on .aj3-card{transform:none;opacity:1}",
     "",
-    ".aj3-logo{display:block;width:96px;height:96px;margin:0 auto 14px;filter:drop-shadow(0 3px 9px rgba(40,25,15,.22))}",
+    ".aj3-logo{display:block;width:96px;height:96px;margin:0 auto 14px;filter:none}",
     "",
     "",
     "",
@@ -71,7 +71,7 @@
     scrim.className = "aj3-scrim";
     scrim.innerHTML =
       '<div class="aj3-card" role="dialog" aria-modal="true" aria-label="join aegntic labs">' +
-      '  <img class="aj3-logo" src="/ae-logo.png" alt="aegntic logo" />' +
+      '  <img class="aj3-logo" src="/assets/afterimage/poster.webp" alt="aegntic logo" />' +
       '  <h2 class="aj3-head">pop ups are still a thing..</h2>' +
       '  <p class="aj3-ask">Drop your email to <b>join aegntic.labs</b> — early access, agent drops, zero spam.</p>' +
       '  <div class="aj3-form">' +
